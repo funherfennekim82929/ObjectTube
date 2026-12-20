@@ -7,7 +7,7 @@ targets:
     platform: iOS
     deploymentTarget: "15.0"
     sources:
-      - App.swift
+      - StartersApp.swift
       - path: www
         type: folder
     settings:
