@@ -1,0 +1,17 @@
+name: Starters
+options:
+  bundleIdPrefix: com.custom
+targets:
+  Starters:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - App.swift
+      - path: www
+        type: folder
+    settings:
+      base:
+        INFOPLIST_KEY_UIRequiresFullScreen: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGNING_ALLOWED: NO
