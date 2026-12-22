@@ -1,15 +1,13 @@
-name: Starters
+name: ObjectTube
 options:
   bundleIdPrefix: com.custom
 targets:
-  Starters:
+  ObjectTube:
     type: application
     platform: iOS
     deploymentTarget: "15.0"
     sources:
-      - StartersApp.swift
-      - path: www
-        type: folder
+      - ObjectTubeApp.swift
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
