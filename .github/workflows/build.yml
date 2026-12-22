@@ -9,30 +9,28 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create www folder
-        run: mkdir -p www && echo "<h1>Placeholder</h1>" > www/index.html
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate Xcode Project
         run: xcodegen generate
       - name: Build App
         run: |
-          xcodebuild -project Starters.xcodeproj \
-            -scheme Starters \
+          xcodebuild -project ObjectTube.xcodeproj \
+            -scheme ObjectTube \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
-            PRODUCT_BUNDLE_IDENTIFIER=com.custom.starters \
+            PRODUCT_BUNDLE_IDENTIFIER=com.custom.objecttube \
             CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGN_REQUIRED=NO \
+            CODE_SIGN_ALLOWED=NO
       - name: Package IPA
         run: |
           mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/Starters.app Payload/
-          zip -r StartersWrapper.ipa Payload
+          cp -r build/Build/Products/Release-iphoneos/ObjectTube.app Payload/
+          zip -r ObjectTube.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-          name: StartersWrapper-IPA
-          path: StartersWrapper.ipa
+          name: ObjectTube-IPA
+          path: ObjectTube.ipa
